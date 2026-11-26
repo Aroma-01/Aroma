@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma | Naturaleza que se respira</title>
+
+    <!-- Google Fonts: Poppins (Títulos) & Inter (Párrafos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome 6 para iconografía profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aroma-green': '#2C8A1B',
+                        'aroma-green-bright': '#6BB522',
+                        'aroma-green-light': '#EBF7E8',
+                        'aroma-blue': '#0077C8',
+                        'aroma-blue-bright': '#0095EB',
+                        'aroma-blue-light': '#E6F3FC',
+                        'aroma-black': '#0D0D0D',
+                        'aroma-brown': '#6B3410',
+                        'aroma-bg': '#F4F7F5',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados y animaciones */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F7F5;
+            color: #0D0D0D;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Header Glassmorphism al hacer scroll */
+        .header-glass {
+            background-color: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(13, 13, 13, 0.08);
+            border-bottom: 1px solid rgba(44, 138, 27, 0.18);
+        }
+
+        .header-top {
+            background-color: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid rgba(13, 13, 13, 0.06);
+        }
+
+        /* Transiciones suaves entre páginas (Multipage SPA Architecture) */
+        .page-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .page-view.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .page-view.fading-out {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        /* Animaciones al hacer scroll (Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* Efecto especial para tarjetas de Público Objetivo */
+        .target-card {
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background-color: #FFFFFF;
+        }
+
+        .target-card:hover {
+            transform: translateY(-10px);
+            background-color: #EBF7E8;
+            border-color: #2C8A1B;
+            box-shadow: 0 18px 35px -10px rgba(44, 138, 27, 0.22);
+        }
+
+        /* Hero Gradient basado exactamente en el logotipo (Azul agua -> Verde hoja -> Negro) */
+        .hero-gradient {
+            background-color: #0D0D0D;
+            border-bottom: 6px solid #2C8A1B;
+        }
+
+        /* Enlace activo del menú */
+        .nav-link {
+            position: relative;
+            transition: color 0.25s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2.5px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, #0077C8, #2C8A1B);
+            border-radius: 99px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active-nav::after {
+            width: 100%;
+        }
+
+        .nav-link.active-nav {
+            color: #2C8A1B;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen selection:bg-aroma-green selection:text-white">
+
+    <!-- =========================================================
+         HEADER FIJO CON LOGO Y MENÚ MULTIPÁGINA
+    ========================================================== -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 header-top transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+
+                <!-- Logo Aroma (Frasco negro, hojas verdes, rocío azul/verde y tipografía) -->
+                <a href="#inicio" onclick="navigateTo('inicio', event)"
+                    class="flex items-center gap-3 group focus:outline-none" aria-label="Ir al inicio de Aroma">
+                    <div
+                        class="w-12 h-12 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Arco de frescura azul a verde del logo -->
+                            <path d="M 28 62 A 36 36 0 0 1 82 26" fill="none" stroke="url(#arcGrad)" stroke-width="3.5"
+                                stroke-linecap="round" />
+                            <defs>
+                                <linearGradient id="arcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#0077C8" />
+                                    <stop offset="100%" stop-color="#2C8A1B" />
+                                </linearGradient>
+                                <linearGradient id="leafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#2C8A1B" />
+                                    <stop offset="100%" stop-color="#6BB522" />
+                                </linearGradient>
+                                <linearGradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0077C8" />
+                                    <stop offset="100%" stop-color="#0095EB" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Rocío / Spray -->
+                            <path d="M 68 30 Q 90 18 104 28 Q 88 26 68 30 Z" fill="url(#waterGrad)" />
+                            <path d="M 68 33 Q 95 28 106 44 Q 90 36 68 33 Z" fill="url(#leafGrad)" />
+                            <circle cx="96" cy="16" r="3" fill="#0095EB" />
+                            <circle cx="107" cy="21" r="2.2" fill="#6BB522" />
+                            <circle cx="110" cy="34" r="2.5" fill="#0077C8" />
+
+                            <!-- Frasco negro elegante -->
+                            <rect x="52" y="23" width="12" height="11" rx="2.5" fill="#0D0D0D" />
+                            <rect x="49" y="35" width="18" height="5" rx="1.5" fill="#0D0D0D" />
+                            <path
+                                d="M 43 48 C 43 42, 48 41, 58 41 C 68 41, 73 42, 73 48 L 70 86 C 70 91, 66 93, 58 93 C 50 93, 46 91, 46 86 Z"
+                                fill="#0D0D0D" />
+                            <!-- Brillo en el frasco -->
+                            <path d="M 48 48 L 49 82" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"
+                                opacity="0.8" />
+
+                            <!-- Hojas verdes laterales -->
+                            <path d="M 46 88 C 25 82, 18 62, 22 46 C 38 50, 48 66, 46 88 Z" fill="url(#leafGrad)" />
+                            <path d="M 46 88 C 32 76, 28 60, 22 46" stroke="#FFFFFF" stroke-width="1.2" fill="none"
+                                opacity="0.85" />
+                            <path d="M 52 86 C 50 66, 60 52, 72 46 C 72 62, 64 78, 52 86 Z" fill="#6BB522" />
+                            <!-- Detalle azul en hoja -->
+                            <path d="M 57 88 C 64 74, 70 62, 74 52 C 76 66, 70 80, 57 88 Z" fill="url(#waterGrad)" />
+
+                            <!-- Base café tierra -->
+                            <path d="M 32 94 Q 52 103 72 92 Q 82 88 90 93 Q 68 106 32 94 Z" fill="#6B3410" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span
+                            class="font-heading font-extrabold text-2xl tracking-tight text-aroma-black leading-none flex items-center">
+                            Aroma
+                            <span class="inline-block w-2 h-2 rounded-full bg-aroma-green-bright ml-1"></span>
+                        </span>
+                        <span
+                            class="text-[11px] font-medium text-aroma-green tracking-wider uppercase mt-0.5">Naturaleza
+                            que se respira</span>
+                    </div>
+                </a>
+
+                <!-- Menú de Navegación Escritorio -->
+                <nav class="hidden md:flex items-center space-x-7" aria-label="Navegación principal">
+                    <a href="#inicio" data-page="inicio" onclick="navigateTo('inicio', event)"
+                        class="nav-link active-nav text-sm font-medium text-aroma-black hover:text-aroma-green py-1">Inicio</a>
+                    <a href="#nosotros" data-page="nosotros" onclick="navigateTo('nosotros', event)"
+                        class="nav-link text-sm font-medium text-aroma-black hover:text-aroma-green py-1">Nosotros</a>
+                    <a href="#producto" data-page="producto" onclick="navigateTo('producto', event)"
+                        class="nav-link text-sm font-medium text-aroma-black hover:text-aroma-green py-1">Producto</a>
+                    <a href="#contacto" data-page="contacto" onclick="navigateTo('contacto', event)"
+                        class="px-5 py-2.5 rounded-full bg-aroma-green text-white text-sm font-semibold shadow-md hover:bg-aroma-blue hover:scale-105 transition-all duration-300">Contacto</a>
+                </nav>
+
+                <!-- Botón Menú Hamburguesa Móvil -->
+                <button id="mobile-menu-btn"
+                    class="md:hidden p-2.5 rounded-xl text-aroma-black hover:bg-aroma-green-light focus:outline-none transition-colors"
+                    aria-label="Abrir menú">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl px-4 pt-3 pb-6 space-y-2">
+            <a href="#inicio" data-page="inicio" onclick="navigateTo('inicio', event)"
+                class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-aroma-green bg-aroma-green-light">
+                <i class="fa-solid fa-house w-6"></i> Inicio
+            </a>
+            <a href="#nosotros" data-page="nosotros" onclick="navigateTo('nosotros', event)"
+                class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-aroma-black hover:bg-gray-50">
+                <i class="fa-solid fa-users w-6 text-aroma-green"></i> Nosotros
+            </a>
+            <a href="#producto" data-page="producto" onclick="navigateTo('producto', event)"
+                class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-aroma-black hover:bg-gray-50">
+                <i class="fa-solid fa-spray-can-sparkles w-6 text-aroma-green"></i> Producto
+            </a>
+            <a href="#contacto" data-page="contacto" onclick="navigateTo('contacto', event)"
+                class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-white bg-aroma-green text-center mt-3 shadow">
+                <i class="fa-solid fa-envelope mr-2"></i> Contacto
+            </a>
+        </div>
+    </header>
+
+    <!-- Espaciador para el header fijo -->
+    <div class="h-20"></div>
+
+    <!-- =========================================================
+         CONTENEDOR PRINCIPAL DE PÁGINAS
+    ========================================================== -->
+    <main class="flex-grow">
+
+        <!-- =====================================================
+             PÁGINA 1: INICIO (index.html)
+        ====================================================== -->
+        <section id="page-inicio" class="page-view active">
+            <!-- Hero Section -->
+            <div class="relative hero-gradient text-white overflow-hidden">
+                <!-- Imagen ambiental de fondo con opacidad sutil -->
+                <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1800&q=80"
+                    alt="Hojas verdes frescas de naturaleza" onerror="this.style.display='none'"
+                    class="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-luminosity">
+
+                <!-- Bloques de color puro del logotipo (Azul, Verde y Café) -->
+                <div class="absolute top-0 left-0 w-full h-2 flex">
+                    <div class="w-1/3 bg-aroma-blue"></div>
+                    <div class="w-1/3 bg-aroma-green"></div>
+                    <div class="w-1/3 bg-aroma-brown"></div>
+                </div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 lg:py-36">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <span
+                                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-aroma-blue text-white text-xs sm:text-sm font-semibold tracking-wide uppercase shadow">
+                                <i class="fa-solid fa-leaf"></i> Proyecto Escolar Emprendedor • Veracruz
+                            </span>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                                Naturaleza que se <span class="text-aroma-green-bright">respira</span>
+                            </h1>
+                            <p
+                                class="text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                                Aromatizantes para automóviles que transforman tu espacio en un ambiente fresco y
+                                natural.
+                            </p>
+                            <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                                <a href="#producto" onclick="navigateTo('producto', event)"
+                                    class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-aroma-green hover:bg-aroma-green-bright text-white font-semibold text-base shadow-lg shadow-black/40 transform hover:scale-105 transition-all duration-300">
+                                    <span>Conoce nuestro producto</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                                <a href="#nosotros" onclick="navigateTo('nosotros', event)"
+                                    class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-aroma-blue hover:bg-aroma-blue-bright text-white font-semibold text-base shadow-lg transition-all duration-300">
+                                    <span>Nuestra Identidad</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta visual flotante del producto en Hero -->
+                        <div class="lg:col-span-5 flex justify-center">
+                            <div
+                                class="relative w-full max-w-sm bg-aroma-black border-2 border-aroma-blue rounded-3xl p-8 shadow-2xl text-center">
+                                <div
+                                    class="w-24 h-24 mx-auto bg-white rounded-2xl shadow-lg flex items-center justify-center mb-6 border-b-4 border-aroma-brown transform -rotate-3 hover:rotate-0 transition-transform duration-300">
+                                    <i class="fa-solid fa-spray-can-sparkles text-4xl text-aroma-green"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white mb-2">Esencia Automotriz</h3>
+                                <p class="text-sm text-gray-300 mb-6">Fórmula líquida diseñada para mantener tu vehículo
+                                    con un aroma puro, duradero y equilibrado.</p>
+                                <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/15 text-xs font-semibold">
+                                    <div class="p-2.5 rounded-xl bg-aroma-green text-white">
+                                        <i class="fa-solid fa-seedling text-base mb-1 block"></i>
+                                        <span>Fresco</span>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-aroma-blue text-white">
+                                        <i class="fa-solid fa-car text-base mb-1 block"></i>
+                                        <span>Automotriz</span>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-aroma-brown text-white">
+                                        <i class="fa-solid fa-droplet text-base mb-1 block"></i>
+                                        <span>Líquido</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección "¿Quiénes somos?" -->
+            <div class="py-20 sm:py-24 bg-aroma-bg">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border-2 border-aroma-black/10 reveal">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 items-center">
+                            <!-- Imagen lateral -->
+                            <div class="relative h-72 sm:h-96 lg:h-full min-h-[360px] bg-aroma-black">
+                                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80"
+                                    alt="Naturaleza y frescura para tu automóvil"
+                                    onerror="this.src='https://placehold.co/800x600/2C8A1B/FFFFFF?text=Aroma+-+Naturaleza+que+se+respira'"
+                                    class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black/45 flex items-end p-8">
+                                    <div class="text-white border-l-4 border-aroma-green pl-4">
+                                        <span
+                                            class="text-xs uppercase tracking-widest text-aroma-green-bright font-bold">Esencia
+                                            Natural</span>
+                                        <p class="font-heading font-bold text-lg">Frescura en cada kilómetro</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contenido textual -->
+                            <div class="p-8 sm:p-12 lg:p-16 space-y-6">
+                                <div
+                                    class="inline-flex items-center gap-2 text-aroma-brown font-bold text-sm uppercase tracking-wider">
+                                    <span class="w-8 h-1 bg-aroma-brown rounded-full"></span>
+                                    <span>Sobre Nosotros</span>
+                                </div>
+                                <h2 class="text-3xl sm:text-4xl font-bold text-aroma-black">
+                                    ¿Quiénes somos?
+                                </h2>
+                                <p class="text-gray-700 text-lg leading-relaxed">
+                                    "Aroma es una empresa en etapa de proyecto escolar. Ofrecemos un producto líquido
+                                    con diversos aromas. Nuestro proyecto busca establecer una sensación fresca y limpia
+                                    a través de nuestro producto."
+                                </p>
+                                <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div
+                                        class="flex items-start gap-3 p-4 rounded-2xl bg-aroma-green-light border border-aroma-green/25">
+                                        <div
+                                            class="w-10 h-10 rounded-xl bg-aroma-green text-white flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-leaf"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-aroma-black">Ambiente Limpio</h4>
+                                            <p class="text-xs text-gray-700 mt-0.5">Sensación inmediata de bienestar al
+                                                conducir.</p>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-start gap-3 p-4 rounded-2xl bg-aroma-blue-light border border-aroma-blue/25">
+                                        <div
+                                            class="w-10 h-10 rounded-xl bg-aroma-blue text-white flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-flask"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-aroma-black">Variedad Líquida</h4>
+                                            <p class="text-xs text-gray-700 mt-0.5">Diversas fragancias adaptadas a cada
+                                                gusto.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-2">
+                                    <a href="#nosotros" onclick="navigateTo('nosotros', event)"
+                                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-aroma-black text-white text-sm font-semibold hover:bg-aroma-blue transition-colors">
+                                        Explorar nuestra Misión y Visión <i
+                                            class="fa-solid fa-chevron-right text-xs"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PÁGINA 2: NOSOTROS / IDENTIDAD (nosotros.html)
+        ====================================================== -->
+        <section id="page-nosotros" class="page-view">
+            <!-- Encabezado de página -->
+            <div class="bg-aroma-black text-white py-16 sm:py-20 relative overflow-hidden border-b-4 border-aroma-blue">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                    <span
+                        class="inline-block px-3.5 py-1 rounded-full bg-aroma-green text-white font-semibold text-xs uppercase tracking-widest">Nuestra
+                        Esencia</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold mt-3">Nosotros e Identidad</h1>
+                    <p class="text-gray-300 max-w-2xl mx-auto mt-4 text-base sm:text-lg">
+                        Conoce el propósito que guía a Aroma, nuestros valores fundamentales, el significado de nuestros
+                        colores y a quiénes acompañamos en cada viaje.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
+
+                <!-- Sección: Misión y Visión (Dos tarjetas lado a lado) -->
+                <div>
+                    <div class="text-center mb-12 reveal">
+                        <h2 class="text-3xl font-bold text-aroma-black">Misión y Visión</h2>
+                        <div class="w-20 h-1.5 bg-aroma-green mx-auto mt-3 rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Tarjeta Misión -->
+                        <div
+                            class="bg-white rounded-3xl p-8 sm:p-10 shadow-lg border-t-8 border-aroma-green reveal reveal-delay-1 hover:shadow-xl transition-shadow">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-aroma-green text-white flex items-center justify-center text-2xl mb-6 shadow">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-aroma-black mb-4">Misión</h3>
+                            <p class="text-gray-700 text-lg leading-relaxed">
+                                "Ofrecer fragancias para los automóviles que proporcionen ambientes agradables."
+                            </p>
+                        </div>
+
+                        <!-- Tarjeta Visión -->
+                        <div
+                            class="bg-white rounded-3xl p-8 sm:p-10 shadow-lg border-t-8 border-aroma-blue reveal reveal-delay-2 hover:shadow-xl transition-shadow">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-aroma-blue text-white flex items-center justify-center text-2xl mb-6 shadow">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-aroma-black mb-4">Visión</h3>
+                            <p class="text-gray-700 text-lg leading-relaxed">
+                                "Consolidarnos como una marca reconocida en el mercado de aromatizantes para automóvil,
+                                ampliando nuestra variedad de fragancias y estableciendo relaciones comerciales con
+                                talleres, refaccionarias y distribuidores."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Impacto Social y Ambiental (Ubicada debajo de Misión y Visión) -->
+                <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-lg border-2 border-aroma-green/25 reveal">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="text-aroma-green font-bold text-sm uppercase tracking-wider">Compromiso
+                            Responsable</span>
+                        <h2 class="text-3xl font-bold text-aroma-black mt-1">Impacto Social y Ambiental</h2>
+                        <div class="w-20 h-1.5 bg-aroma-blue mx-auto mt-3 rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Impacto Social -->
+                        <div
+                            class="p-7 rounded-2xl bg-aroma-blue-light/50 border-l-4 border-aroma-blue flex flex-col sm:flex-row items-start gap-5">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-aroma-blue text-white flex items-center justify-center text-2xl shrink-0 shadow">
+                                <i class="fa-solid fa-people-group"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-aroma-black mb-2">Social</h3>
+                                <p class="text-gray-700 leading-relaxed">
+                                    Ofrecemos una alternativa para mantener un ambiente agradable dentro del automóvil y
+                                    buscamos generar oportunidades de venta local.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Impacto Ambiental -->
+                        <div
+                            class="p-7 rounded-2xl bg-aroma-green-light/60 border-l-4 border-aroma-green flex flex-col sm:flex-row items-start gap-5">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-aroma-green text-white flex items-center justify-center text-2xl shrink-0 shadow">
+                                <i class="fa-solid fa-recycle"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-aroma-black mb-2">Ambiental</h3>
+                                <p class="text-gray-700 leading-relaxed">
+                                    Buscamos aprovechar los materiales, evitar desperdicios y manejar correctamente los
+                                    residuos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Pilares de Aroma - Nuestros Valores -->
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                        <span class="text-aroma-brown font-bold text-sm uppercase tracking-wider">Pilares de
+                            Aroma</span>
+                        <h2 class="text-3xl font-bold text-aroma-black mt-1">Nuestros Valores</h2>
+                        <p class="text-gray-600 mt-3">Cada fragancia está respaldada por principios sólidos de calidad y
+                            respeto hacia nuestros clientes.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Valor 1: Responsabilidad -->
+                        <div
+                            class="bg-white rounded-3xl p-8 shadow-md border-l-4 border-aroma-green hover:-translate-y-1.5 transition-all duration-300 reveal">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-aroma-green text-white flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-aroma-black mb-2">Responsabilidad</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Entregar productos con los estándares de calidad.
+                            </p>
+                        </div>
+
+                        <!-- Valor 2: Honestidad -->
+                        <div
+                            class="bg-white rounded-3xl p-8 shadow-md border-l-4 border-aroma-brown hover:-translate-y-1.5 transition-all duration-300 reveal reveal-delay-1">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-aroma-brown text-white flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-aroma-black mb-2">Honestidad</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Ingredientes convencionales de uso comercial.
+                            </p>
+                        </div>
+
+                        <!-- Valor 3: Orientación al cliente -->
+                        <div
+                            class="bg-white rounded-3xl p-8 shadow-md border-l-4 border-aroma-blue hover:-translate-y-1.5 transition-all duration-300 reveal reveal-delay-2">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-aroma-blue text-white flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-aroma-black mb-2">Orientación al cliente</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Ofrecer apoyo a los usuarios que no sepan nada de aromatizantes.
+                            </p>
+                        </div>
+
+                        <!-- Valor 4: Pasión -->
+                        <div
+                            class="bg-white rounded-3xl p-8 shadow-md border-l-4 border-aroma-green-bright hover:-translate-y-1.5 transition-all duration-300 reveal lg:col-span-1">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-aroma-green-bright text-white flex items-center justify-center text-2xl mb-5">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-aroma-black mb-2">Pasión</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Fragancias innovadoras y bienestar del cliente.
+                            </p>
+                        </div>
+
+                        <!-- Valor 5: Consistencia olfativa -->
+                        <div
+                            class="bg-white rounded-3xl p-8 shadow-md border-l-4 border-aroma-black hover:-translate-y-1.5 transition-all duration-300 reveal reveal-delay-1 md:col-span-2 lg:col-span-2">
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                                <div
+                                    class="w-14 h-14 rounded-2xl bg-aroma-black text-white flex items-center justify-center text-2xl shrink-0">
+                                    <i class="fa-solid fa-vial-circle-check"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-aroma-black mb-1">Consistencia olfativa</h3>
+                                    <p class="text-gray-600 leading-relaxed">
+                                        Mantenemos los más altos estándares de formulación para asegurar aromas
+                                        estables.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Propuesta de Valor (Ubicada debajo de la sección de Valores) -->
+                <div
+                    class="bg-aroma-black text-white rounded-3xl p-8 sm:p-12 shadow-xl border-b-8 border-aroma-green reveal">
+                    <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                        <div
+                            class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+                            <div
+                                class="w-16 h-16 rounded-2xl bg-aroma-green text-white flex items-center justify-center text-3xl shrink-0 shadow-lg">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="space-y-2 max-w-3xl">
+                                <span
+                                    class="inline-block px-3 py-1 rounded-full bg-aroma-blue text-white text-xs font-bold uppercase tracking-wider">
+                                    Lo que nos distingue
+                                </span>
+                                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Propuesta de Valor</h2>
+                                <p class="text-gray-200 text-lg sm:text-xl leading-relaxed pt-1">
+                                    AROMA ofrece aromatizantes para automóvil con diferentes fragancias, presentación
+                                    atractiva y un sistema de difusión práctico.
+                                </p>
+                            </div>
+                        </div>
+                        <a href="#producto" onclick="navigateTo('producto', event)"
+                            class="shrink-0 px-7 py-4 rounded-2xl bg-aroma-green hover:bg-aroma-blue text-white font-semibold text-sm shadow-lg transition-all duration-300">
+                            Ver fragancias <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sección: Identidad de Marca (4 círculos de color puro del logotipo + descripción) -->
+                <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-lg border-2 border-aroma-black/10 reveal">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <span class="text-aroma-green font-bold text-sm uppercase tracking-wider">Colores Puros del
+                            Logotipo</span>
+                        <h2 class="text-3xl font-bold text-aroma-black mt-1">Identidad de Marca</h2>
+                        <p class="text-gray-600 mt-4 text-base sm:text-lg leading-relaxed">
+                            "Nuestra identidad de marca representa frescura, naturaleza y bienestar. El imagotipo de
+                            Aroma busca transmitir una imagen agradable, moderna y fácil de reconocer por los
+                            consumidores."
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Verde Puro -->
+                        <div
+                            class="flex flex-col items-center text-center p-6 rounded-2xl bg-aroma-green-light/60 border border-aroma-green/20">
+                            <div class="w-20 h-20 rounded-full shadow-lg mb-4 flex items-center justify-center text-white text-2xl ring-4 ring-white"
+                                style="background-color: #2C8A1B;">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-aroma-black">Verde</h4>
+                            <span class="text-xs font-mono text-gray-600 mb-2">#2C8A1B</span>
+                            <p class="font-bold text-aroma-green">Naturaleza</p>
+                            <p class="text-sm text-gray-700 mt-1">Frescura orgánica, vitalidad y conexión con entornos
+                                limpios.</p>
+                        </div>
+
+                        <!-- Azul Puro -->
+                        <div
+                            class="flex flex-col items-center text-center p-6 rounded-2xl bg-aroma-blue-light/60 border border-aroma-blue/20">
+                            <div class="w-20 h-20 rounded-full shadow-lg mb-4 flex items-center justify-center text-white text-2xl ring-4 ring-white"
+                                style="background-color: #0077C8;">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-aroma-black">Azul</h4>
+                            <span class="text-xs font-mono text-gray-600 mb-2">#0077C8</span>
+                            <p class="font-bold text-aroma-blue">Confianza</p>
+                            <p class="text-sm text-gray-700 mt-1">Seguridad, tranquilidad y pureza en cada gota de
+                                aroma.</p>
+                        </div>
+
+                        <!-- Negro Puro -->
+                        <div
+                            class="flex flex-col items-center text-center p-6 rounded-2xl bg-gray-100 border border-aroma-black/20">
+                            <div class="w-20 h-20 rounded-full shadow-lg mb-4 flex items-center justify-center text-white text-2xl ring-4 ring-white"
+                                style="background-color: #0D0D0D;">
+                                <i class="fa-solid fa-gem"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-aroma-black">Negro</h4>
+                            <span class="text-xs font-mono text-gray-600 mb-2">#0D0D0D</span>
+                            <p class="font-bold text-aroma-black">Elegancia</p>
+                            <p class="text-sm text-gray-700 mt-1">Distinción, modernidad y estética automotriz
+                                sofisticada.</p>
+                        </div>
+
+                        <!-- Café Puro -->
+                        <div
+                            class="flex flex-col items-center text-center p-6 rounded-2xl bg-amber-50 border border-aroma-brown/20">
+                            <div class="w-20 h-20 rounded-full shadow-lg mb-4 flex items-center justify-center text-white text-2xl ring-4 ring-amber-100"
+                                style="background-color: #6B3410;">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-aroma-black">Café</h4>
+                            <span class="text-xs font-mono text-gray-600 mb-2">#6B3410</span>
+                            <p class="font-bold text-aroma-brown">Honestidad</p>
+                            <p class="text-sm text-gray-700 mt-1">Transparencia, calidez humana y compromiso auténtico.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Público Objetivo (4 tarjetas interactivas con colores puros del logotipo) -->
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                        <span class="text-aroma-green font-bold text-sm uppercase tracking-wider">¿Para quién es
+                            Aroma?</span>
+                        <h2 class="text-3xl font-bold text-aroma-black mt-1">Público Objetivo</h2>
+                        <p class="text-gray-600 mt-3">
+                            Dirigido a personas y negocios interesados en crear o disfrutar ambientes agradables
+                            relacionados con la naturaleza dentro de cualquier vehículo.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Tarjeta 1: Verde Puro -->
+                        <div
+                            class="target-card rounded-3xl p-7 shadow-md border-2 border-aroma-green/20 text-center reveal reveal-delay-1 cursor-pointer">
+                            <div
+                                class="w-16 h-16 mx-auto rounded-2xl bg-aroma-green text-white flex items-center justify-center text-3xl mb-5 shadow">
+                                <i class="fa-solid fa-taxi"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-aroma-black mb-2">Conductores de taxis</h3>
+                            <p class="text-sm text-gray-700">Mantienen una cabina impecable y acogedora durante jornadas
+                                largas de servicio.</p>
+                        </div>
+
+                        <!-- Tarjeta 2: Azul Puro -->
+                        <div
+                            class="target-card rounded-3xl p-7 shadow-md border-2 border-aroma-blue/20 text-center reveal reveal-delay-2 cursor-pointer">
+                            <div
+                                class="w-16 h-16 mx-auto rounded-2xl bg-aroma-blue text-white flex items-center justify-center text-3xl mb-5 shadow">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-aroma-black mb-2">Usuarios de plataformas de transporte
+                            </h3>
+                            <p class="text-sm text-gray-700">Mejoran la experiencia del pasajero y obtienen mejores
+                                calificaciones en cada viaje.</p>
+                        </div>
+
+                        <!-- Tarjeta 3: Negro Puro -->
+                        <div
+                            class="target-card rounded-3xl p-7 shadow-md border-2 border-aroma-black/20 text-center reveal reveal-delay-3 cursor-pointer">
+                            <div
+                                class="w-16 h-16 mx-auto rounded-2xl bg-aroma-black text-white flex items-center justify-center text-3xl mb-5 shadow">
+                                <i class="fa-solid fa-car-side"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-aroma-black mb-2">Propietarios de vehículos particulares
+                            </h3>
+                            <p class="text-sm text-gray-700">Disfrutan de un espacio personal armonioso, fresco y libre
+                                de malos olores.</p>
+                        </div>
+
+                        <!-- Tarjeta 4: Café Puro -->
+                        <div
+                            class="target-card rounded-3xl p-7 shadow-md border-2 border-aroma-brown/20 text-center reveal reveal-delay-4 cursor-pointer">
+                            <div
+                                class="w-16 h-16 mx-auto rounded-2xl bg-aroma-brown text-white flex items-center justify-center text-3xl mb-5 shadow">
+                                <i class="fa-solid fa-wrench"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-aroma-black mb-2">Talleres mecánicos y Refaccionarias</h3>
+                            <p class="text-sm text-gray-700">Aliados comerciales ideales para ofrecer valor agregado
+                                tras el mantenimiento automotriz.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PÁGINA 3: PRODUCTO (producto.html)
+        ====================================================== -->
+        <section id="page-producto" class="page-view">
+            <!-- Encabezado de página -->
+            <div class="bg-aroma-black text-white py-16 sm:py-20 border-b-4 border-aroma-green">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <span
+                        class="inline-block px-3.5 py-1 rounded-full bg-aroma-blue text-white font-semibold text-xs uppercase tracking-widest">Catálogo
+                        de Fragancias</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold mt-3">Nuestro Producto</h1>
+                    <p class="text-gray-300 max-w-2xl mx-auto mt-4 text-base sm:text-lg">
+                        Aromatizante líquido para automóviles con diversos aromas. Buscamos establecer una sensación
+                        fresca y limpia en tu vehículo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+
+                <!-- Aviso destacado de Producto Local y Cobertura de Entrega -->
+                <div class="bg-white border-2 border-aroma-blue rounded-3xl p-6 sm:p-8 shadow-md reveal">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                        <div class="flex flex-col sm:flex-row items-center gap-5">
+                            <div
+                                class="w-16 h-16 rounded-2xl bg-aroma-blue text-white flex items-center justify-center text-3xl shrink-0 shadow">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span
+                                    class="inline-block px-3 py-1 rounded-full bg-aroma-blue-light text-aroma-blue text-xs font-bold uppercase tracking-wider mb-1">
+                                    Producción y Entrega Local
+                                </span>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-aroma-black">
+                                    Producto 100% local • Entregas exclusivas en Veracruz Puerto, México
+                                </h2>
+                                <p class="text-gray-700 text-sm sm:text-base mt-1">
+                                    Elaborado artesanalmente como iniciativa local. Por el momento, nuestras entregas se
+                                    realizan únicamente dentro de la zona de <strong>Veracruz Puerto, Veracruz,
+                                        México</strong>.
+                                </p>
+                            </div>
+                        </div>
+                        <a href="#contacto" onclick="navigateTo('contacto', event)"
+                            class="shrink-0 px-6 py-3.5 rounded-2xl bg-aroma-green hover:bg-aroma-blue text-white font-semibold text-sm shadow transition-all duration-300">
+                            Solicitar pedido local <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sección: Nuestro Producto + Carrusel/Selector Interactivo de Aromas -->
+                <div class="bg-white rounded-3xl shadow-xl p-8 sm:p-12 border border-gray-100 reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-5 space-y-5">
+                            <span
+                                class="inline-block px-3.5 py-1 rounded-full bg-aroma-green-light text-aroma-green text-xs font-bold uppercase">
+                                Presentación Líquida
+                            </span>
+                            <h2 class="text-3xl font-bold text-aroma-black">Aromatizante Automotriz Aroma</h2>
+                            <p class="text-gray-700 text-base sm:text-lg leading-relaxed">
+                                "Aromatizante líquido para automóviles con diversos aromas. Buscamos establecer una
+                                sensación fresca y limpia en tu vehículo."
+                            </p>
+                            <ul class="space-y-3 text-sm text-gray-600 pt-2">
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-circle-check text-aroma-green"></i>
+                                    <span>Compatible con difusores de rejilla y de varilla.</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-circle-check text-aroma-blue"></i>
+                                    <span>Fórmula equilibrada que no marea ni satura el espacio.</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-circle-check text-aroma-green"></i>
+                                    <span>Ingredientes convencionales de uso comercial seguro.</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-truck-fast text-aroma-brown"></i>
+                                    <span>Entrega directa en Veracruz Puerto, México.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Carrusel / Selector Interactivo de Fragancias -->
+                        <div class="lg:col-span-7">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-bold text-lg text-aroma-black">Explora nuestras fragancias:</h3>
+                                <div class="flex gap-2">
+                                    <button onclick="prevScent()"
+                                        class="w-9 h-9 rounded-full bg-aroma-bg hover:bg-aroma-green hover:text-white flex items-center justify-center transition-colors"
+                                        aria-label="Aroma anterior">
+                                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                                    </button>
+                                    <button onclick="nextScent()"
+                                        class="w-9 h-9 rounded-full bg-aroma-bg hover:bg-aroma-green hover:text-white flex items-center justify-center transition-colors"
+                                        aria-label="Siguiente aroma">
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Tarjeta destacada del aroma seleccionado -->
+                            <div id="scent-showcase"
+                                class="rounded-3xl p-8 text-white transition-all duration-500 shadow-lg bg-gradient-to-br from-amber-600 to-aroma-brown">
+                                <div class="flex flex-col sm:flex-row items-center gap-6">
+                                    <div
+                                        class="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-4xl shrink-0">
+                                        <i id="scent-icon" class="fa-solid fa-ice-cream"></i>
+                                    </div>
+                                    <div class="text-center sm:text-left">
+                                        <span id="scent-tag"
+                                            class="text-xs uppercase tracking-widest font-semibold opacity-90">Cálido y
+                                            Acogedor</span>
+                                        <h4 id="scent-title" class="text-2xl sm:text-3xl font-extrabold mt-1">Vainilla
+                                        </h4>
+                                        <p id="scent-desc" class="text-sm sm:text-base mt-2 opacity-95">
+                                            Notas dulces y suaves que brindan calidez y confort durante todo el
+                                            trayecto.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Botones de selección rápida -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+                                <button onclick="selectScent(0)"
+                                    class="scent-btn active-scent p-3 rounded-2xl border-2 border-amber-600 bg-amber-50 text-amber-900 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                                    <span class="w-3 h-3 rounded-full bg-amber-600"></span> Vainilla
+                                </button>
+                                <button onclick="selectScent(1)"
+                                    class="scent-btn p-3 rounded-2xl border-2 border-transparent bg-aroma-bg hover:bg-lime-50 text-gray-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                                    <span class="w-3 h-3 rounded-full bg-aroma-green-bright"></span> Limón
+                                </button>
+                                <button onclick="selectScent(2)"
+                                    class="scent-btn p-3 rounded-2xl border-2 border-transparent bg-aroma-bg hover:bg-green-50 text-gray-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                                    <span class="w-3 h-3 rounded-full bg-aroma-green"></span> Pino
+                                </button>
+                                <button onclick="selectScent(3)"
+                                    class="scent-btn p-3 rounded-2xl border-2 border-transparent bg-aroma-bg hover:bg-blue-50 text-gray-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                                    <span class="w-3 h-3 rounded-full bg-aroma-blue"></span> Lavanda
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PÁGINA 4: CONTACTO (contacto.html)
+        ====================================================== -->
+        <section id="page-contacto" class="page-view">
+            <!-- Encabezado -->
+            <div
+                class="bg-aroma-black text-white py-16 sm:py-20 relative overflow-hidden border-b-4 border-aroma-brown">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                    <span
+                        class="inline-block px-3.5 py-1 rounded-full bg-aroma-green text-white font-semibold text-xs uppercase tracking-widest">Estamos
+                        para escucharte</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold mt-3">Contáctanos</h1>
+                    <p class="text-gray-300 max-w-2xl mx-auto mt-4 text-base sm:text-lg">
+                        ¿Tienes dudas o quieres adquirir nuestro producto en Veracruz Puerto? ¡Escríbenos por correo o
+                        contáctanos directamente!
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+
+                <!-- Apartado grande de Contacto Directo por WhatsApp e Instagram -->
+                <div class="reveal">
+                    <div class="text-center mb-8">
+                        <span class="text-aroma-blue font-bold text-sm uppercase tracking-wider">Atención
+                            Inmediata</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-aroma-black mt-1">Contáctanos directamente</h2>
+                        <p class="text-gray-600 text-sm sm:text-base mt-2">Pulsa sobre cualquiera de nuestras redes
+                            oficiales para iniciar conversación o ver novedades.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- =================================================================
+                             [AQUÍ INSERTA TU NÚMERO DE TELÉFONO / WHATSAPP]
+                             Reemplaza "522291234567" con tu código de país + número (ej. 52229XXXXXXX)
+                        ================================================================== -->
+                        <a href="https://wa.me/522292101914?text=Hola%20Aroma,%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20aromatizantes%20para%20auto%20en%20Veracruz%20Puerto."
+                            target="_blank" rel="noopener noreferrer"
+                            class="group bg-white rounded-3xl p-8 sm:p-10 shadow-lg border-2 border-gray-100 hover:border-[#25D366] hover:bg-[#25D366] transition-all duration-300 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left transform hover:-translate-y-1.5">
+                            <div
+                                class="w-20 h-20 rounded-2xl bg-[#25D366]/15 text-[#25D366] group-hover:bg-white group-hover:text-[#25D366] flex items-center justify-center text-5xl shrink-0 transition-all duration-300 shadow-sm">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div class="space-y-1.5">
+                                <span
+                                    class="inline-block text-xs font-bold uppercase tracking-wider text-[#25D366] group-hover:text-white/90 transition-colors">
+                                    Chat Directo
+                                </span>
+                                <h3
+                                    class="text-2xl sm:text-3xl font-extrabold text-aroma-black group-hover:text-white transition-colors">
+                                    WhatsApp
+                                </h3>
+                                <p class="text-gray-600 group-hover:text-white/95 text-sm transition-colors">
+                                    Escríbenos para pedidos locales en Veracruz Puerto y cotizaciones rápidas.
+                                </p>
+                                <span
+                                    class="inline-flex items-center gap-2 pt-2 text-sm font-bold text-[#25D366] group-hover:text-white transition-colors">
+                                    Enviar mensaje ahora <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </span>
+                            </div>
+                        </a>
+
+                        <!-- =================================================================
+                             [AQUÍ INSERTA EL LINK DE TU PERFIL DE INSTAGRAM]
+                             Reemplaza "https://www.instagram.com/" con la URL de tu cuenta (ej. https://www.instagram.com/aroma.veracruz/)
+                        ================================================================== -->
+                        <a href="https://www.instagram.com/aroma_veracruz" target="_blank" rel="noopener noreferrer"
+                            class="group bg-white rounded-3xl p-8 sm:p-10 shadow-lg border-2 border-gray-100 hover:border-[#E1306C] hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] transition-all duration-300 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left transform hover:-translate-y-1.5">
+                            <div
+                                class="w-20 h-20 rounded-2xl bg-[#E1306C]/15 text-[#E1306C] group-hover:bg-white group-hover:text-[#DD2A7B] flex items-center justify-center text-5xl shrink-0 transition-all duration-300 shadow-sm">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div class="space-y-1.5">
+                                <span
+                                    class="inline-block text-xs font-bold uppercase tracking-wider text-[#E1306C] group-hover:text-white/90 transition-colors">
+                                    Comunidad Oficial
+                                </span>
+                                <h3
+                                    class="text-2xl sm:text-3xl font-extrabold text-aroma-black group-hover:text-white transition-colors">
+                                    Instagram
+                                </h3>
+                                <p class="text-gray-600 group-hover:text-white/95 text-sm transition-colors">
+                                    Síguenos como <strong>@aroma.veracruz</strong>, mira nuestros aromas y envíanos DM.
+                                </p>
+                                <span
+                                    class="inline-flex items-center gap-2 pt-2 text-sm font-bold text-[#E1306C] group-hover:text-white transition-colors">
+                                    Ir a Instagram <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Formulario de Contacto por Correo Electrónico -->
+                <div
+                    class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 grid grid-cols-1 lg:grid-cols-12 reveal">
+
+                    <!-- Columna izquierda: Información (Color sólido azul del logo sin redes repetidas) -->
+                    <div
+                        class="lg:col-span-5 bg-aroma-blue text-white p-8 sm:p-10 flex flex-col justify-between border-b-8 lg:border-b-0 lg:border-r-8 border-aroma-green">
+                        <div class="space-y-6">
+                            <span
+                                class="inline-block px-3 py-1 rounded-full bg-aroma-black/30 text-xs font-semibold uppercase tracking-wider">
+                                Contacto por Correo
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-bold">Envíanos un mensaje</h2>
+                            <p class="text-blue-50 text-sm leading-relaxed">
+                                ¿Prefieres comunicarte por correo electrónico? Completa el formulario y nuestro equipo
+                                te responderá a la brevedad.
+                            </p>
+
+                            <div class="space-y-4 pt-4 text-sm">
+                                <!-- =================================================================
+                                     [AQUÍ INSERTA TU CORREO ELECTRÓNICO REAL]
+                                     Cambia "contacto@aroma-veracruz.mx" por tu dirección de correo
+                                ================================================================== -->
+                                <div class="flex items-center gap-3 bg-white/10 p-3.5 rounded-2xl">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-aroma-green text-white flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <span class="font-medium">contacto@aroma-veracruz.mx</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-white/10 p-3.5 rounded-2xl">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-aroma-brown text-white flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <span class="font-medium">Veracruz Puerto, Veracruz, México</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-8 mt-8 border-t border-white/20">
+                            <p class="text-xs text-blue-100 leading-relaxed">
+                                <i class="fa-solid fa-clock mr-1.5 text-aroma-green-bright"></i> Horario de atención:
+                                Lunes a Sábado de 9:00 AM a 6:00 PM.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha: Formulario con validación -->
+                    <div class="lg:col-span-7 p-8 sm:p-10">
+                        <form id="contact-form" novalidate class="space-y-6">
+                            <div>
+                                <label for="nombre" class="block text-sm font-semibold text-aroma-black mb-2">Nombre
+                                    completo</label>
+                                <input type="text" id="nombre" name="nombre" placeholder="Ej. Carlos Mendoza" required
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-aroma-bg border border-gray-200 focus:border-aroma-green focus:bg-white focus:ring-2 focus:ring-aroma-green/20 outline-none transition-all text-sm">
+                                <p id="error-nombre" class="hidden text-xs text-red-600 mt-1.5 font-medium">
+                                    <i class="fa-solid fa-circle-exclamation mr-1"></i> Por favor ingresa tu nombre.
+                                </p>
+                            </div>
+
+                            <div>
+                                <label for="correo" class="block text-sm font-semibold text-aroma-black mb-2">Correo
+                                    electrónico</label>
+                                <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-aroma-bg border border-gray-200 focus:border-aroma-green focus:bg-white focus:ring-2 focus:ring-aroma-green/20 outline-none transition-all text-sm">
+                                <p id="error-correo" class="hidden text-xs text-red-600 mt-1.5 font-medium">
+                                    <i class="fa-solid fa-circle-exclamation mr-1"></i> Ingresa un correo electrónico
+                                    válido.
+                                </p>
+                            </div>
+
+                            <div>
+                                <label for="mensaje"
+                                    class="block text-sm font-semibold text-aroma-black mb-2">Mensaje</label>
+                                <textarea id="mensaje" name="mensaje" rows="4"
+                                    placeholder="Cuéntanos qué aroma te interesa o cómo podemos ayudarte en Veracruz Puerto..."
+                                    required
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-aroma-bg border border-gray-200 focus:border-aroma-green focus:bg-white focus:ring-2 focus:ring-aroma-green/20 outline-none transition-all text-sm resize-none"></textarea>
+                                <p id="error-mensaje" class="hidden text-xs text-red-600 mt-1.5 font-medium">
+                                    <i class="fa-solid fa-circle-exclamation mr-1"></i> Por favor escribe un mensaje
+                                    antes de enviar.
+                                </p>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-4 px-6 rounded-2xl bg-aroma-green hover:bg-aroma-blue text-white font-bold text-base shadow-lg hover:shadow-xl transform hover:scale-[1.01] transition-all duration-300 flex items-center justify-center gap-2">
+                                <span>Enviar correo</span>
+                                <i class="fa-solid fa-paper-plane text-sm"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         MODAL DE CONFIRMACIÓN (Reemplazo elegante sin alert())
+    ========================================================== -->
+    <div id="custom-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl transform transition-all scale-100">
+            <div
+                class="w-16 h-16 mx-auto rounded-full bg-aroma-green-light text-aroma-green flex items-center justify-center text-3xl mb-5">
+                <i id="modal-icon" class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="modal-title" class="text-2xl font-bold text-aroma-black mb-2">¡Mensaje Enviado!</h3>
+            <p id="modal-message" class="text-gray-600 text-base leading-relaxed mb-6">
+                ¡Gracias por contactar a Aroma! Te responderemos pronto.
+            </p>
+            <button onclick="closeModal()"
+                class="w-full py-3.5 px-6 rounded-2xl bg-aroma-green hover:bg-green-800 text-white font-semibold transition-colors">
+                Aceptar
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         FOOTER GLOBAL EN TODAS LAS PÁGINAS
+    ========================================================== -->
+    <footer class="bg-aroma-black text-gray-300 border-t border-gray-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-gray-800">
+                <!-- Marca en Footer -->
+                <div class="text-center md:text-left">
+                    <div class="inline-flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-aroma-green text-xl"></i>
+                        <span class="font-heading font-extrabold text-2xl text-white">Aroma</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mt-2">Naturaleza que se respira. Aromatizantes líquidos para
+                        automóviles.</p>
+                </div>
+
+                <!-- Enlaces rápidos del menú -->
+                <div class="flex flex-wrap justify-center md:justify-end gap-x-8 gap-y-2 text-sm font-medium">
+                    <a href="#inicio" onclick="navigateTo('inicio', event)"
+                        class="hover:text-green-400 transition-colors">Inicio</a>
+                    <a href="#nosotros" onclick="navigateTo('nosotros', event)"
+                        class="hover:text-green-400 transition-colors">Nosotros</a>
+                    <a href="#producto" onclick="navigateTo('producto', event)"
+                        class="hover:text-green-400 transition-colors">Producto</a>
+                    <a href="#contacto" onclick="navigateTo('contacto', event)"
+                        class="hover:text-green-400 transition-colors">Contacto</a>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-sm text-gray-400">
+                <p>© 2026 Aroma - Proyecto Escolar • Veracruz Puerto, México. Naturaleza que se respira.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT VANILLA (Navegación Multipágina, Scroll, Validación)
+    ========================================================== -->
+    <script>
+        // 1. NAVEGACIÓN MULTIPÁGINA CON TRANSICIONES SUAVES
+        const pageTitles = {
+            inicio: 'Aroma | Inicio - Naturaleza que se respira',
+            nosotros: 'Aroma | Nosotros, Valores e Identidad',
+            producto: 'Aroma | Nuestro Producto - Veracruz Puerto',
+            contacto: 'Aroma | Contáctanos'
+        };
+
+        let currentPage = 'inicio';
+
+        function navigateTo(pageId, event) {
+            if (event) event.preventDefault();
+            if (!pageTitles[pageId]) pageId = 'inicio';
+
+            // Cerrar menú móvil si está abierto
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileIcon = document.getElementById('mobile-menu-icon');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+                mobileIcon.classList.replace('fa-xmark', 'fa-bars');
+            }
+
+            if (pageId === currentPage) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            const oldSection = document.getElementById(`page-${currentPage}`);
+            const newSection = document.getElementById(`page-${pageId}`);
+
+            // Fade-out suave de la página actual
+            oldSection.classList.add('fading-out');
+
+            setTimeout(() => {
+                oldSection.classList.remove('active', 'fading-out');
+                newSection.classList.add('active');
+                currentPage = pageId;
+
+                // Actualizar título y URL hash
+                document.title = pageTitles[pageId];
+                history.replaceState(null, '', `#${pageId}`);
+
+                // Actualizar estado activo en enlaces del header
+                updateActiveNav(pageId);
+
+                // Desplazar arriba suavemente y disparar animaciones de scroll
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                triggerScrollReveal();
+            }, 220);
+        }
+
+        function updateActiveNav(pageId) {
+            // Desktop links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active-nav');
+                } else {
+                    link.classList.remove('active-nav');
+                }
+            });
+
+            // Mobile links
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add('text-aroma-green', 'bg-aroma-green-light');
+                    link.classList.remove('text-aroma-black');
+                } else {
+                    link.classList.remove('text-aroma-green', 'bg-aroma-green-light');
+                    link.classList.add('text-aroma-black');
+                }
+            });
+        }
+
+        // 2. HEADER GLASSMORPHISM AL HACER SCROLL
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 25) {
+                header.classList.remove('header-top');
+                header.classList.add('header-glass');
+            } else {
+                header.classList.add('header-top');
+                header.classList.remove('header-glass');
+            }
+            triggerScrollReveal();
+        });
+
+        // 3. MENÚ HAMBURGUESA MÓVIL
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            if (isHidden) {
+                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+            } else {
+                mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+            }
+        });
+
+        // 4. ANIMACIONES REVEAL AL HACER SCROLL
+        function triggerScrollReveal() {
+            const activePage = document.getElementById(`page-${currentPage}`);
+            if (!activePage) return;
+            const elements = activePage.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= windowHeight - 60) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        // 5. CARRUSEL INTERACTIVO DE AROMAS (Vainilla, Limón, Pino, Lavanda)
+        const scents = [
+            {
+                title: 'Vainilla',
+                tag: 'Cálido y Acogedor',
+                desc: 'Notas dulces y suaves que brindan calidez y confort durante todo el trayecto.',
+                icon: 'fa-ice-cream',
+                gradient: 'from-amber-600 to-aroma-brown',
+                btnBorder: 'border-amber-600 bg-amber-50 text-amber-900'
+            },
+            {
+                title: 'Limón',
+                tag: 'Cítrico y Revitalizante',
+                desc: 'Explosión cítrica natural que despeja la mente y mantiene una sensación de limpieza absoluta.',
+                icon: 'fa-lemon',
+                gradient: 'from-aroma-green-bright to-aroma-green',
+                btnBorder: 'border-aroma-green-bright bg-lime-50 text-lime-900'
+            },
+            {
+                title: 'Pino',
+                tag: 'Bosque Fresco',
+                desc: 'El aroma clásico de la naturaleza pura que transporta la frescura del bosque a tu automóvil.',
+                icon: 'fa-tree',
+                gradient: 'from-aroma-green to-aroma-black',
+                btnBorder: 'border-aroma-green bg-green-50 text-green-900'
+            },
+            {
+                title: 'Lavanda',
+                tag: 'Relajante y Floral',
+                desc: 'Esencia herbal equilibrada que reduce el estrés del tráfico y armoniza el ambiente.',
+                icon: 'fa-spa',
+                gradient: 'from-aroma-blue to-indigo-900',
+                btnBorder: 'border-aroma-blue bg-aroma-blue-light text-blue-900'
+            }
+        ];
+
+        let currentScentIndex = 0;
+
+        function selectScent(index) {
+            currentScentIndex = index;
+            const scent = scents[index];
+            const showcase = document.getElementById('scent-showcase');
+
+            showcase.className = `rounded-3xl p-8 text-white transition-all duration-500 shadow-lg bg-gradient-to-br ${scent.gradient}`;
+            document.getElementById('scent-title').textContent = scent.title;
+            document.getElementById('scent-tag').textContent = scent.tag;
+            document.getElementById('scent-desc').textContent = scent.desc;
+            document.getElementById('scent-icon').className = `fa-solid ${scent.icon}`;
+
+            document.querySelectorAll('.scent-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = `scent-btn p-3 rounded-2xl border-2 ${scent.btnBorder} font-semibold text-sm flex items-center justify-center gap-2 transition-all`;
+                } else {
+                    btn.className = 'scent-btn p-3 rounded-2xl border-2 border-transparent bg-aroma-bg hover:bg-gray-200/60 text-gray-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all';
+                }
+            });
+        }
+
+        function nextScent() {
+            selectScent((currentScentIndex + 1) % scents.length);
+        }
+
+        function prevScent() {
+            selectScent((currentScentIndex - 1 + scents.length) % scents.length);
+        }
+
+        // 6. VALIDACIÓN DEL FORMULARIO DE CONTACTO Y MODAL PERSONALIZADO
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const nombreInput = document.getElementById('nombre');
+            const correoInput = document.getElementById('correo');
+            const mensajeInput = document.getElementById('mensaje');
+
+            const errNombre = document.getElementById('error-nombre');
+            const errCorreo = document.getElementById('error-correo');
+            const errMensaje = document.getElementById('error-mensaje');
+
+            let isValid = true;
+
+            // Validar Nombre
+            if (nombreInput.value.trim() === '') {
+                errNombre.classList.remove('hidden');
+                nombreInput.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                errNombre.classList.add('hidden');
+                nombreInput.classList.remove('border-red-500');
+            }
+
+            // Validar Correo
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(correoInput.value.trim())) {
+                errCorreo.classList.remove('hidden');
+                correoInput.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                errCorreo.classList.add('hidden');
+                correoInput.classList.remove('border-red-500');
+            }
+
+            // Validar Mensaje
+            if (mensajeInput.value.trim() === '') {
+                errMensaje.classList.remove('hidden');
+                mensajeInput.classList.add('border-red-500');
+                isValid = false;
+            } else {
+                errMensaje.classList.add('hidden');
+                mensajeInput.classList.remove('border-red-500');
+            }
+
+            if (isValid) {
+                showModal(
+                    '¡Mensaje Enviado!',
+                    '¡Gracias por contactar a Aroma! Te responderemos pronto.',
+                    'fa-circle-check'
+                );
+                contactForm.reset();
+            }
+        });
+
+        // Funciones del Modal
+        function showModal(title, message, iconClass) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            document.getElementById('modal-icon').className = `fa-solid ${iconClass}`;
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openSocialNotice(network, event) {
+            if (event) event.preventDefault();
+            showModal(
+                `Aroma en ${network}`,
+                `Estás visitando el perfil oficial ficticio de Aroma en ${network}. ¡Naturaleza que se respira!`,
+                'fa-share-nodes'
+            );
+        }
+
+        // Inicialización al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialHash = window.location.hash.replace('#', '');
+            if (pageTitles[initialHash]) {
+                navigateTo(initialHash);
+            } else {
+                triggerScrollReveal();
+            }
+        });
+    </script>
+</body>
+
+</html>
